@@ -1,5 +1,7 @@
 package lispy;
 
+import lispy.Expr.Expr;
+import lispy.interpreter.InterpreterLexpr;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
@@ -17,7 +19,8 @@ public class Main {
         var parser = new LispyParser(tokens);
         var tree = parser.lexpr();
 
-        return (Value) new LispyAstBuilderLexpr().visit(tree);
+        Expr e = new LispyAstBuilderLexpr().visitLexpr(tree);
+        return  new InterpreterLexpr().eval(e);
     }
 
     public static void main(String[] args) {
