@@ -1,11 +1,11 @@
 package lispy;
 
-import lispy.Expr.Expr;
+import Expr.Expr;
 import lispy.interpreter.InterpreterLexpr;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
-import lispy.Value.Value;
+import Value.Value;
 
 import java.util.Scanner;
 

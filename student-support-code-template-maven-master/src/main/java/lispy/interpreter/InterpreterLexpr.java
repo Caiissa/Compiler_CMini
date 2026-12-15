@@ -1,13 +1,13 @@
 package lispy.interpreter;
 
-import lispy.Expr.DivExpr;
-import lispy.Expr.Expr;
-import lispy.Expr.MulExpr;
-import lispy.Expr.UniSubExpr;
-import lispy.Value.IntVal;
-import lispy.Value.Value;
+import Expr.DivExpr;
+import Expr.Expr;
+import Expr.MulExpr;
+import Expr.UniSubExpr;
+import Value.IntVal;
+import Value.Value;
 
-import static lispy.Value.Value.asInt;
+import static Value.Value.asInt;
 
 
 public class InterpreterLexpr extends InterpreterLint {

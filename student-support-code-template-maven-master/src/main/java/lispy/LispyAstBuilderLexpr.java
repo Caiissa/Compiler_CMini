@@ -1,6 +1,6 @@
 package lispy;
 
-import lispy.Expr.*;
+import Expr.*;
 
 import java.util.List;
 
@@ -50,5 +50,4 @@ public class LispyAstBuilderLexpr extends LispyBaseVisitor<Object> {
         if (o instanceof Expr e) return e;
         throw new RuntimeException("expression expected");
     }
-
 }

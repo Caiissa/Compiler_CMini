@@ -1,4 +1,4 @@
-package lispy.Expr;
+package Expr;
 
 public interface Expr {}
 

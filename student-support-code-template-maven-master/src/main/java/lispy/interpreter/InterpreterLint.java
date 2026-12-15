@@ -1,11 +1,11 @@
 package lispy.interpreter;
 
-import lispy.Expr.AddExpr;
-import lispy.Expr.Expr;
-import lispy.Expr.IntLiteral;
-import lispy.Expr.SubExpr;
-import lispy.Value.IntVal;
-import lispy.Value.Value;
+import Expr.AddExpr;
+import Expr.Expr;
+import Expr.IntLiteral;
+import Expr.SubExpr;
+import Value.IntVal;
+import Value.Value;
 
 public class InterpreterLint {
     public Value eval(Expr expr) {

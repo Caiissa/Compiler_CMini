@@ -1,4 +1,4 @@
-package lispy.Value;
+package Value;
 
 public interface Value {
 
