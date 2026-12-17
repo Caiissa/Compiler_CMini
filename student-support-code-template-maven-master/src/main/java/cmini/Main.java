@@ -30,7 +30,7 @@ public class Main {
             return;
         }
         Scanner in = new Scanner(System.in);
-        System.out.print("lint> ");
+        System.out.print("c> ");
         while (in.hasNextLine()) {
             String line = in.nextLine();
             if (line.isBlank()) break;
@@ -39,7 +39,7 @@ public class Main {
             } catch (RuntimeException e) {
                 System.out.println("error: " + e.getMessage());
             }
-            System.out.print("lint> ");
+            System.out.print("c> ");
         }
     }
 }

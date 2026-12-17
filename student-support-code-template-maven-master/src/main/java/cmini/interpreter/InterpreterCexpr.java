@@ -1,6 +1,7 @@
 package cmini.interpreter;
 
 
+import Expr.BracketExpr;
 import Expr.UniSubExpr;
 import Expr.Expr;
 import Expr.MulExpr;
@@ -16,6 +17,11 @@ public class InterpreterCexpr extends InterpreterCint {
             case UniSubExpr(var e) -> {
                 int a = Value.asInt(eval(e));
                 yield new IntVal(-a);
+            }
+
+            case BracketExpr(var e) -> {
+                int a = Value.asInt(eval(e));
+                yield new IntVal(a);
             }
 
             case MulExpr(var l, var r) -> {

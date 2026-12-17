@@ -23,6 +23,11 @@ public class CminiAstBuilderLexpr extends CminiBaseVisitor<Object> {
     }
 
     @Override
+    public Expr visitBracketExpr(CminiParser.BracketExprContext ctx) {
+        return new BracketExpr(asExpr(visit(ctx.eform())));
+    }
+
+    @Override
     public Expr visitAddExpr(CminiParser.AddExprContext ctx) {
         List<Expr> ops = ctx.eform().stream().map(this::visit).map(this::asExpr).toList();
         return ops.stream().reduce(AddExpr::new).orElseThrow();
