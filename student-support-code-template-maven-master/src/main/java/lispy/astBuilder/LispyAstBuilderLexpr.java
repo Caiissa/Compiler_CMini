@@ -9,13 +9,13 @@ import java.util.List;
 public class LispyAstBuilderLexpr extends LispyBaseVisitor<Object> {
 
     @Override
-    public Expr visitUnaryMinusExpr(LispyParser.UnaryMinusExprContext ctx) {
+    public Expr visitUnMinusExpr(LispyParser.UnMinusExprContext ctx) {
         return new UniSubExpr(asExpr(visit(ctx.eform())));
     }
 
     @Override
-    public Expr visitAtomExpr(LispyParser.AtomExprContext ctx) {
-        int value = Integer.parseInt(ctx.atom().INT().getText());
+    public Expr visitNumberExpr(LispyParser.NumberExprContext ctx) {
+        int value = Integer.parseInt(ctx.INT().getText());
         return new IntLiteral(value);
     }
 

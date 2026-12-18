@@ -15,7 +15,7 @@ import lispy.type.Type;
 
 import java.util.List;
 
-class InterpreterLvar extends InterpreterLexpr {
+public class InterpreterLvar extends InterpreterLexpr {
     protected SemaInfo sema;
     protected Env env;
     protected Value last;

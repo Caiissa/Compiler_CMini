@@ -2,30 +2,33 @@ grammar Lispy;
 
 lvar        : sform* EOF ;
 
-sform       : exprStmt | varDecl | letStmt ;
+eform       : '(' '*' eform eform+ ')'   #mulExpr
+            | '(' '/' eform eform+ ')'   #divExpr
+            | '(' '+' eform eform+ ')'   #addExpr
+            | '(' '-' eform eform+ ')'   #subExpr
+            | '(' '-' eform ')'          #unMinusExpr
+            | ID                         #varExpr
+            | INT                        #numberExpr
+            ;
 
-eform       : atom                              #atomExpr
-            | ID                                #id
-            | '(' '-' eform ')'                 #unaryMinusExpr
-            | '(' '+' eform eform+ ')'          #addExpr
-            | '(' '-' eform eform+ ')'          #subExpr
-            | '(' '*' eform eform+ ')'          #mulExpr
-            | '(' '/' eform eform+ ')'          #divExpr
+sform       : exprStmt
+            | varDecl
+            | letStmt
             ;
 
 exprStmt    : eform ;
-varDecl     : '(' 'def' ID ':' type eform? ')' ;
-letStmt     : '(' 'let' '(' ltBdg* ')' sform+ ')' ;
 
-ltBdg       : '(' ID ':' type eform? ')' ;
+varDecl     : '(' 'def' binding ')' ;
+
+letStmt     : '(' 'let' '(' letBinding* ')' sform+ ')' ;
+letBinding  : '(' binding ')' ;
+
+binding     :  ID ':' type eform? ;
 
 type        : 'int';
 
-atom        : INT ;
-
 INT         : [0-9]+ ;
-
-ID          : [a-zA-Z][a-zA-Z_0-9]*;
+ID          : [a-zA-Z][a-zA-Z0-9]* ;
 
 COMMENT     : ';;' ~[\r\n]* -> skip ;
-WS          : [ \t\r\n,]+ -> skip ;
+WS          : [ \t\n\r] -> skip ;

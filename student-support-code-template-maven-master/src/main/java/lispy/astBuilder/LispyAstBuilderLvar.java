@@ -19,8 +19,13 @@ public class LispyAstBuilderLvar extends LispyAstBuilderLexpr {
     }
 
     @Override
-    public Expr visitVarDecl(LispyParser.VarDeclContext ctx) {
+    public Expr visitVarExpr(LispyParser.VarExprContext ctx) {
         return new VarExpr(ctx.ID().getText());
+    }
+
+    @Override
+    public Stmt visitVarDecl(LispyParser.VarDeclContext ctx) {
+        return asStmt(visit(ctx.binding()));
     }
 
     @Override

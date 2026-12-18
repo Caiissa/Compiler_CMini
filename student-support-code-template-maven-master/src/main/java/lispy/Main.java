@@ -1,7 +1,7 @@
 package lispy;
 
 import lispy.astBuilder.LispyAstBuilderLvar;
-import lispy.interpreter.InterpreterLexpr;
+import lispy.interpreter.InterpreterLvar;
 import lispy.statments.Stmt;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -25,7 +25,9 @@ public class Main {
 
         SemaInfo semaInfo = new NameResolverLvar().resolve(stmts, new SemaInfo());
 
-        return  new InterpreterLexpr(semaInfo).eval(stmts);
+        var interpreter = new InterpreterLvar();
+
+        return interpreter.interpret(stmts, semaInfo);
     }
 
     public static void main(String[] args) {
