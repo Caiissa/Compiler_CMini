@@ -1,6 +1,8 @@
 grammar Lispy;
 
-lexpr       : eform EOF ;
+lvar        : sform* EOF ;
+
+sform       : exprStmt | varDecl | letStmt ;
 
 eform       : atom                              #atomExpr
             | ID                                #id
@@ -11,10 +13,9 @@ eform       : atom                              #atomExpr
             | '(' '/' eform eform+ ')'          #divExpr
             ;
 
-sform       : eform
-            | '(' 'def' ID ':' type eform? ')'
-            | '(' 'let' '(' ltBdg* ')' sform+ ')'
-            ;
+exprStmt    : eform ;
+varDecl     : '(' 'def' ID ':' type eform? ')' ;
+letStmt     : '(' 'let' '(' ltBdg* ')' sform+ ')' ;
 
 ltBdg       : '(' ID ':' type eform? ')' ;
 

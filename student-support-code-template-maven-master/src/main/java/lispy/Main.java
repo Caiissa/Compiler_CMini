@@ -1,12 +1,14 @@
 package lispy;
 
-import Expr.Expr;
+import lispy.astBuilder.LispyAstBuilderLvar;
 import lispy.interpreter.InterpreterLexpr;
+import lispy.statments.Stmt;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
 import Value.Value;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -17,10 +19,13 @@ public class Main {
         var tokens = new CommonTokenStream(lexer);
 
         var parser = new LispyParser(tokens);
-        var tree = parser.lexpr();
+        var tree = parser.lvar();
 
-        Expr e = new LispyAstBuilderLexpr().visitLexpr(tree);
-        return  new InterpreterLexpr().eval(e);
+        List<Stmt> stmts = new LispyAstBuilderLvar().visitLvar(tree);
+
+        SemaInfo semaInfo = new NameResolverLvar().resolve(stmts, new SemaInfo());
+
+        return  new InterpreterLexpr(semaInfo).eval(stmts);
     }
 
     public static void main(String[] args) {

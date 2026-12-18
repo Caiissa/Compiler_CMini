@@ -1,15 +1,12 @@
-package lispy;
+package lispy.astBuilder;
 
 import Expr.*;
+import lispy.LispyBaseVisitor;
+import lispy.LispyParser;
 
 import java.util.List;
 
 public class LispyAstBuilderLexpr extends LispyBaseVisitor<Object> {
-
-    @Override
-    public Expr visitLexpr(LispyParser.LexprContext ctx){
-        return asExpr(visit(ctx.eform()));
-    }
 
     @Override
     public Expr visitUnaryMinusExpr(LispyParser.UnaryMinusExprContext ctx) {
@@ -46,7 +43,7 @@ public class LispyAstBuilderLexpr extends LispyBaseVisitor<Object> {
         return ops.stream().reduce(DivExpr::new).orElseThrow();
     }
 
-    private Expr asExpr(Object o) {
+    protected Expr asExpr(Object o) {
         if (o instanceof Expr e) return e;
         throw new RuntimeException("expression expected");
     }
