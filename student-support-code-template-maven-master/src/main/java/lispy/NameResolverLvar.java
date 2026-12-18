@@ -7,8 +7,10 @@ import Expr.SubExpr;
 import Expr.MulExpr;
 import Expr.DivExpr;
 import Expr.VarExpr;
+import Expr.UniSubExpr;
 
 import lispy.statments.BlockStmt;
+import lispy.statments.ExprStmt;
 import lispy.statments.Stmt;
 import lispy.statments.VarDecl;
 import lispy.type.Type;
@@ -32,6 +34,8 @@ public class NameResolverLvar {
         sema.symbols.put(stmt, scope);
 
         switch (stmt) {
+            case ExprStmt(var e) -> resolve(e);
+
             case VarDecl(var name, var type, var init) -> {
                 init.ifPresent(this::resolve);  resolve(type);
                 scope.bind(name, stmt);
@@ -61,6 +65,8 @@ public class NameResolverLvar {
                 var res = scope.resolve(e.name());
                 decls.put(e, res);
             }
+
+            case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
 
             default -> throw new RuntimeException("unexpected expression");
         }
