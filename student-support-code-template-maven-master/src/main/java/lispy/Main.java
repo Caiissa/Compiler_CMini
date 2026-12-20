@@ -24,7 +24,7 @@ public class Main {
 
         List<Stmt> stmts = new AstBuilderLvar().visitLvar(tree);
 
-        SemaInfo semaInfo = new LintNameResolverLvar().resolve(stmts, new SemaInfo());
+        SemaInfo semaInfo = new NameResolverLvar().resolve(stmts, new SemaInfo());
 
         var interpreter = new InterpreterLvar();
 

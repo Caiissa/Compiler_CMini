@@ -9,7 +9,6 @@ import Expr.DivExpr;
 import Expr.VarExpr;
 import Expr.UniSubExpr;
 
-import Resolver.Resolution;
 import Resolver.Scope;
 import Resolver.SemaInfo;
 import statments.BlockStmt;
@@ -18,16 +17,11 @@ import statments.Stmt;
 import statments.VarDecl;
 import type.Type;
 
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
-public class LintNameResolverLvar {
+public class NameResolverLvar {
     protected SemaInfo sema;
     protected Scope scope;
-
-    public Map<Stmt, Scope> symbols = new IdentityHashMap<>();
-    public Map<Expr, Resolution> decls = new IdentityHashMap<>();
 
     public void resolve(List<Stmt> stmts) {
         stmts.forEach(this::resolve);
@@ -66,7 +60,7 @@ public class LintNameResolverLvar {
 
             case VarExpr e -> {
                 var res = scope.resolve(e.name());
-                decls.put(e, res);
+                sema.decls.put(e, res);
             }
 
             case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);

@@ -16,10 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-// (def x : int 10) wird als IntLiteral erkannt. Alles vor der Zahl wird durch binding auf NULL gesetzt.
-// (def x : int) wird 'int' als NULL zurückgegeben. Alles andere davor wurde auch NULL gesetzt.
-// Vermutlich muss binding überschrieben werden, weil sie per default nur den letzen Wert zurückgibt und wenn dieser unbekannt ist ist er = NULL
-
 public class AstBuilderLvar extends AstBuilderLexpr {
     @Override
     public List<Stmt> visitLvar(LispyParser.LvarContext ctx) {
