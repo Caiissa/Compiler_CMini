@@ -1,7 +1,7 @@
-package lispy.statments;
+package statments;
 
 import Expr.Expr;
-import lispy.type.Type;
+import type.Type;
 
 import java.util.Optional;
 

@@ -1,15 +1,12 @@
-package cmini;
+package cmini.astBuilder;
 
 import Expr.*;
+import cmini.CminiBaseVisitor;
+import cmini.CminiParser;
 
 import java.util.List;
 
-public class CminiAstBuilderLexpr extends CminiBaseVisitor<Object> {
-
-    @Override
-    public Expr visitCexpr(CminiParser.CexprContext ctx){
-        return asExpr(visit(ctx.eform()));
-    }
+public class AstBuilderCexpr extends CminiBaseVisitor<Object> {
 
     @Override
     public Expr visitUnaryMinusExpr(CminiParser.UnaryMinusExprContext ctx) {
@@ -17,8 +14,8 @@ public class CminiAstBuilderLexpr extends CminiBaseVisitor<Object> {
     }
 
     @Override
-    public Expr visitAtomExpr(CminiParser.AtomExprContext ctx) {
-        int value = Integer.parseInt(ctx.atom().INT().getText());
+    public Expr visitNumberExpr(CminiParser.NumberExprContext ctx) {
+        int value = Integer.parseInt(ctx.INT().getText());
         return new IntLiteral(value);
     }
 
@@ -51,7 +48,7 @@ public class CminiAstBuilderLexpr extends CminiBaseVisitor<Object> {
         return ops.stream().reduce(DivExpr::new).orElseThrow();
     }
 
-    private Expr asExpr(Object o) {
+    protected Expr asExpr(Object o) {
         if (o instanceof Expr e) return e;
         throw new RuntimeException("expression expected");
     }

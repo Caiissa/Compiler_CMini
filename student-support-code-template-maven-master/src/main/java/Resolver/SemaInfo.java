@@ -1,7 +1,7 @@
-package lispy;
+package Resolver;
 
 import Expr.Expr;
-import lispy.statments.Stmt;
+import statments.Stmt;
 
 import java.util.IdentityHashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package lispy.type;
+package type;
 
 public enum BuildinType implements Type {
     INT

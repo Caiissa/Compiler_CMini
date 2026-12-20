@@ -1,8 +1,9 @@
 package lispy;
 
-import lispy.astBuilder.LispyAstBuilderLvar;
+import Resolver.SemaInfo;
+import lispy.astBuilder.AstBuilderLvar;
 import lispy.interpreter.InterpreterLvar;
-import lispy.statments.Stmt;
+import statments.Stmt;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 
@@ -21,9 +22,9 @@ public class Main {
         var parser = new LispyParser(tokens);
         var tree = parser.lvar();
 
-        List<Stmt> stmts = new LispyAstBuilderLvar().visitLvar(tree);
+        List<Stmt> stmts = new AstBuilderLvar().visitLvar(tree);
 
-        SemaInfo semaInfo = new NameResolverLvar().resolve(stmts, new SemaInfo());
+        SemaInfo semaInfo = new LintNameResolverLvar().resolve(stmts, new SemaInfo());
 
         var interpreter = new InterpreterLvar();
 
@@ -36,7 +37,7 @@ public class Main {
             return;
         }
         Scanner in = new Scanner(System.in);
-        System.out.print("lint> ");
+        System.out.printf("lint> %n");
         while (in.hasNextLine()) {
             String line = in.nextLine();
             if (line.isBlank()) break;
@@ -45,7 +46,7 @@ public class Main {
             } catch (RuntimeException e) {
                 System.out.println("error: " + e.getMessage());
             }
-            System.out.print("lint> ");
+            System.out.printf("lint> %n");
         }
     }
 }

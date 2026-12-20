@@ -1,13 +1,16 @@
 package cmini;
 
 
-import Expr.Expr;
+import Resolver.SemaInfo;
 import Value.Value;
 
-import cmini.interpreter.InterpreterCexpr;
+import cmini.astBuilder.AstBuilderCvar;
+import cmini.interpreter.InterpreterCvar;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
+import statments.Stmt;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -18,10 +21,15 @@ public class Main {
         var tokens = new CommonTokenStream(lexer);
 
         var parser = new CminiParser(tokens);
-        var tree = parser.cexpr();
+        var tree = parser.cvar();
 
-        Expr e = new CminiAstBuilderLexpr().visitCexpr(tree);
-        return  new InterpreterCexpr().eval(e);
+        List<Stmt> stmts = new AstBuilderCvar().visitCvar(tree);
+
+        SemaInfo semaInfo = new NameResolverCvar().resolve(stmts, new SemaInfo());
+
+        var interpreter = new InterpreterCvar();
+
+        return interpreter.interpret(stmts, semaInfo);
     }
 
     public static void main(String[] args) {
@@ -30,7 +38,7 @@ public class Main {
             return;
         }
         Scanner in = new Scanner(System.in);
-        System.out.print("c> ");
+        System.out.printf("c> %n");
         while (in.hasNextLine()) {
             String line = in.nextLine();
             if (line.isBlank()) break;
@@ -39,7 +47,7 @@ public class Main {
             } catch (RuntimeException e) {
                 System.out.println("error: " + e.getMessage());
             }
-            System.out.print("c> ");
+            System.out.printf("c> %n");
         }
     }
 }

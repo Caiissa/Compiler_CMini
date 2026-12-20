@@ -6,7 +6,7 @@ import lispy.LispyParser;
 
 import java.util.List;
 
-public class LispyAstBuilderLexpr extends LispyBaseVisitor<Object> {
+public class AstBuilderLexpr extends LispyBaseVisitor<Object> {
 
     @Override
     public Expr visitUnMinusExpr(LispyParser.UnMinusExprContext ctx) {

@@ -1,6 +1,6 @@
-package lispy;
+package Resolver;
 
-import lispy.statments.Stmt;
+import statments.Stmt;
 
 import java.util.HashMap;
 import java.util.Map;

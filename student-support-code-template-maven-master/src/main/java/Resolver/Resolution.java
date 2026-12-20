@@ -1,5 +1,5 @@
-package lispy;
+package Resolver;
 
-import lispy.statments.Stmt;
+import statments.Stmt;
 
 public record Resolution(Stmt decl, int depth) {}

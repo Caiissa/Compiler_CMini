@@ -1,25 +1,20 @@
-package lispy;
+package cmini;
 
-import Expr.Expr;
-import Expr.IntLiteral;
-import Expr.AddExpr;
-import Expr.SubExpr;
-import Expr.MulExpr;
-import Expr.DivExpr;
-import Expr.VarExpr;
-import Expr.UniSubExpr;
-
-import lispy.statments.BlockStmt;
-import lispy.statments.ExprStmt;
-import lispy.statments.Stmt;
-import lispy.statments.VarDecl;
-import lispy.type.Type;
+import Expr.*;
+import Resolver.Resolution;
+import Resolver.Scope;
+import Resolver.SemaInfo;
+import statments.BlockStmt;
+import statments.ExprStmt;
+import statments.Stmt;
+import statments.VarDecl;
+import type.Type;
 
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class NameResolverLvar {
+public class NameResolverCvar {
     protected SemaInfo sema;
     protected Scope scope;
 
@@ -61,12 +56,12 @@ public class NameResolverLvar {
 
             case DivExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
 
+            case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
+
             case VarExpr e -> {
                 var res = scope.resolve(e.name());
                 decls.put(e, res);
             }
-
-            case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
 
             default -> throw new RuntimeException("unexpected expression");
         }

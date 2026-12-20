@@ -1,6 +1,6 @@
 grammar Cmini;
 
-cexpr       : eform EOF ;
+cvar        : sform* EOF ;
 
 eform       : '(' eform ')'                     #bracketExpr
             | '-' eform                         #unaryMinusExpr
@@ -8,10 +8,24 @@ eform       : '(' eform ')'                     #bracketExpr
             | eform '/' eform                   #divExpr
             | eform '+' eform                   #addExpr
             | eform '-' eform                   #subExpr
-            | atom                              #atomExpr
+            | ID                                #varExpr
+            | INT                               #numberExpr
             ;
 
-atom        : INT ;
+sform       : exprStmt
+            | varDecl
+            | scopeStmt
+            ;
+
+exprStmt    : eform ;
+
+varDecl     : type binding;
+
+scopeStmt   : '{'  varDecl* sform+ '}' ;
+
+binding     :  ID ('=' eform)? ';';
+
+type        : 'int';
 
 INT         : [0-9]+ ;
 

@@ -1,4 +1,4 @@
-package lispy;
+package Resolver;
 
 import Value.Value;
 

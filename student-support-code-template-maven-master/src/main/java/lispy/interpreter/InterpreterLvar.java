@@ -4,14 +4,14 @@ import Expr.Expr;
 import Expr.VarExpr;
 import Value.Value;
 import Value.IntVal;
-import lispy.Env;
-import lispy.SemaInfo;
-import lispy.statments.BlockStmt;
-import lispy.statments.ExprStmt;
-import lispy.statments.Stmt;
-import lispy.statments.VarDecl;
-import lispy.type.BuildinType;
-import lispy.type.Type;
+import Resolver.Env;
+import Resolver.SemaInfo;
+import statments.BlockStmt;
+import statments.ExprStmt;
+import statments.Stmt;
+import statments.VarDecl;
+import type.BuildinType;
+import type.Type;
 
 import java.util.List;
 

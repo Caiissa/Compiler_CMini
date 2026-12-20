@@ -1,41 +1,40 @@
-package lispy.astBuilder;
+package cmini.astBuilder;
 
 import Expr.Expr;
 import Expr.VarExpr;
-
-import lispy.LispyParser;
-import lispy.statments.ExprStmt;
-import lispy.statments.Stmt;
-
-import lispy.type.Type;
-import lispy.type.BuildinType;
+import cmini.CminiParser;
+import statments.ExprStmt;
+import statments.Stmt;
+import type.BuildinType;
+import type.Type;
 
 import java.util.List;
 
-public class LispyAstBuilderLvar extends LispyAstBuilderLexpr {
+public class AstBuilderCvar extends AstBuilderCexpr {
+
     @Override
-    public List<Stmt> visitLvar(LispyParser.LvarContext ctx) {
+    public List<Stmt> visitCvar(CminiParser.CvarContext ctx) {
         return ctx.sform().stream().map(this::visit).map(this::asStmt).toList();
     }
 
     @Override
-    public Expr visitVarExpr(LispyParser.VarExprContext ctx) {
+    public Expr visitVarExpr(CminiParser.VarExprContext ctx) {
         return new VarExpr(ctx.ID().getText());
     }
 
     @Override
-    public Stmt visitVarDecl(LispyParser.VarDeclContext ctx) {
+    public Stmt visitVarDecl(CminiParser.VarDeclContext ctx) {
         return asStmt(visit(ctx.binding()));
     }
 
     @Override
-    public Stmt visitExprStmt(LispyParser.ExprStmtContext ctx) {
+    public Stmt visitExprStmt(CminiParser.ExprStmtContext ctx) {
         Expr expr = asExpr(visit(ctx.eform()));
         return new ExprStmt(expr);
     }
 
     @Override
-    public Type visitType(LispyParser.TypeContext ctx) {
+    public Type visitType(CminiParser.TypeContext ctx) {
         if (ctx.getText().equals("int")) return BuildinType.INT;
         throw new RuntimeException("'int' type expected");
     }

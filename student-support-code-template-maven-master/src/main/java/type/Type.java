@@ -1,3 +1,3 @@
-package lispy.type;
+package type;
 
 public interface Type { String name(); }

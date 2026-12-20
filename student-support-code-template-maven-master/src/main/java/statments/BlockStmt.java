@@ -1,4 +1,4 @@
-package lispy.statments;
+package statments;
 
 import java.util.List;
 
