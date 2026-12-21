@@ -15,6 +15,11 @@ public record Scope(Scope parent, Map<String, Stmt> symbols) {
         symbols.put(name, symbol);
     }
 
+    public void assign(String name, Stmt symbol){
+        if(!symbols.containsKey(name)) throw new RuntimeException("name is not defined");
+        symbols.replace(name, symbol);
+    }
+
     public Resolution resolve(String name) { return resolve(name, 0); }
 
     private Resolution resolve(String name, int depth) {

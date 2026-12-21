@@ -11,10 +11,7 @@ import Expr.UniSubExpr;
 
 import Resolver.Scope;
 import Resolver.SemaInfo;
-import statments.BlockStmt;
-import statments.ExprStmt;
-import statments.Stmt;
-import statments.VarDecl;
+import statments.*;
 import type.Type;
 
 import java.util.List;
@@ -34,9 +31,11 @@ public class NameResolverLvar {
             case ExprStmt(var e) -> resolve(e);
 
             case VarDecl(var name, var type, var init) -> {
-                init.ifPresent(this::resolve);  resolve(type);
+                init.ifPresent(this::resolve);
+                resolve(type);
                 scope.bind(name, stmt);
             }
+
             case BlockStmt(var s) -> {
                 scope = new Scope(scope);
                 s.forEach(this::resolve);
@@ -50,6 +49,8 @@ public class NameResolverLvar {
         switch (expr) {
             case IntLiteral _ -> {}
 
+            case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
+
             case AddExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
 
             case SubExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
@@ -62,8 +63,6 @@ public class NameResolverLvar {
                 var res = scope.resolve(e.name());
                 sema.decls.put(e, res);
             }
-
-            case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
 
             default -> throw new RuntimeException("unexpected expression");
         }

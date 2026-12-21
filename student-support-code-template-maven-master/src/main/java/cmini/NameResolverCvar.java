@@ -1,25 +1,17 @@
 package cmini;
 
 import Expr.*;
-import Resolver.Resolution;
 import Resolver.Scope;
 import Resolver.SemaInfo;
-import statments.BlockStmt;
-import statments.ExprStmt;
-import statments.Stmt;
-import statments.VarDecl;
+import statments.*;
 import type.Type;
 
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 public class NameResolverCvar {
     protected SemaInfo sema;
     protected Scope scope;
-
-    public Map<Stmt, Scope> symbols = new IdentityHashMap<>();
-    public Map<Expr, Resolution> decls = new IdentityHashMap<>();
 
     public void resolve(List<Stmt> stmts) {
         stmts.forEach(this::resolve);
@@ -31,10 +23,16 @@ public class NameResolverCvar {
         switch (stmt) {
             case ExprStmt(var e) -> resolve(e);
 
-            case VarDecl(var name, var type, var init) -> {
-                init.ifPresent(this::resolve);  resolve(type);
+            case VarDecl(String name, Type type, Optional<Expr> init) -> {
+                init.ifPresent(this::resolve);
+                resolve(type);
                 scope.bind(name, stmt);
             }
+            case AssiStmt(String name, Expr init) -> {
+                resolve(init);
+                scope.assign(name, stmt);
+            }
+
             case BlockStmt(var s) -> {
                 scope = new Scope(scope);
                 s.forEach(this::resolve);
@@ -60,7 +58,7 @@ public class NameResolverCvar {
 
             case VarExpr e -> {
                 var res = scope.resolve(e.name());
-                decls.put(e, res);
+                sema.decls.put(e, res);
             }
 
             default -> throw new RuntimeException("unexpected expression");

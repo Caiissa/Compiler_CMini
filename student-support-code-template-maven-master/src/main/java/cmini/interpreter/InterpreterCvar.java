@@ -5,10 +5,7 @@ import Expr.VarExpr;
 import Resolver.Env;
 import Resolver.SemaInfo;
 import Value.Value;
-import statments.BlockStmt;
-import statments.ExprStmt;
-import statments.Stmt;
-import statments.VarDecl;
+import statments.*;
 import type.BuildinType;
 import type.Type;
 import Value.IntVal;
@@ -36,6 +33,11 @@ public class InterpreterCvar extends InterpreterCexpr{
 
             case VarDecl(String name, Type type, Optional<Expr> init) -> {
                 Value i = init.map(this::eval).orElseGet(() -> defaultFor(type));
+                env.define(name, i);
+            }
+
+            case AssiStmt(String name, Expr init) -> {
+                Value i = eval(init);
                 env.define(name, i);
             }
 
