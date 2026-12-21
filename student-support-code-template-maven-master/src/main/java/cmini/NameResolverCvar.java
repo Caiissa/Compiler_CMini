@@ -1,8 +1,8 @@
 package cmini;
 
 import Expr.*;
-import Resolver.Scope;
-import Resolver.SemaInfo;
+import Scope.Scope;
+import Scope.SemaInfo;
 import statments.*;
 import type.Type;
 

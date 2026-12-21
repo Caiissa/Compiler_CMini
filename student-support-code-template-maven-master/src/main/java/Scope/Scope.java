@@ -1,4 +1,4 @@
-package Resolver;
+package Scope;
 
 import statments.Stmt;
 
@@ -15,6 +15,7 @@ public record Scope(Scope parent, Map<String, Stmt> symbols) {
         symbols.put(name, symbol);
     }
 
+    // C exklusiv
     public void assign(String name, Stmt symbol){
         if(!symbols.containsKey(name)) throw new RuntimeException("name is not defined");
         symbols.replace(name, symbol);
@@ -25,6 +26,6 @@ public record Scope(Scope parent, Map<String, Stmt> symbols) {
     private Resolution resolve(String name, int depth) {
         if (symbols.containsKey(name)) return new Resolution(symbols.get(name), depth);
         if (parent != null) return parent.resolve(name, depth + 1);
-        throw new RuntimeException("undefined name");
+        throw new RuntimeException("undefined name [Scope : 29]");
     }
 }

@@ -1,4 +1,4 @@
-package Resolver;
+package Scope;
 
 import Expr.Expr;
 import statments.Stmt;

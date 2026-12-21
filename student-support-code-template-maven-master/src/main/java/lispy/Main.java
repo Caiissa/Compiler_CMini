@@ -1,8 +1,9 @@
 package lispy;
 
-import Resolver.SemaInfo;
-import lispy.astBuilder.AstBuilderLvar;
-import lispy.interpreter.InterpreterLvar;
+import Scope.SemaInfo;
+import lispy.Resolver.NameResolverLif;
+import lispy.astBuilder.AstBuilderLif;
+import lispy.interpreter.InterpreterLif;
 import statments.Stmt;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -22,11 +23,11 @@ public class Main {
         var parser = new LispyParser(tokens);
         var tree = parser.lvar();
 
-        List<Stmt> stmts = new AstBuilderLvar().visitLvar(tree);
+        List<Stmt> stmts = new AstBuilderLif().visitLvar(tree);
 
-        SemaInfo semaInfo = new NameResolverLvar().resolve(stmts, new SemaInfo());
+        SemaInfo semaInfo = new NameResolverLif().resolve(stmts, new SemaInfo());
 
-        var interpreter = new InterpreterLvar();
+        var interpreter = new InterpreterLif();
 
         return interpreter.interpret(stmts, semaInfo);
     }

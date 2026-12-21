@@ -67,12 +67,13 @@ public class AstBuilderLvar extends AstBuilderLexpr {
     @Override
     public Type visitType(LispyParser.TypeContext ctx) {
         if (ctx.getText().equals("int")) return BuildinType.INT;
-        throw new RuntimeException("'int' type expected");
+        if (ctx.getText().equals("bool")) return BuildinType.BOOL;
+        throw new RuntimeException("different type expected [AStBuilderLvar : 71]");
     }
 
-    private Stmt asStmt(Object o) {
+    protected Stmt asStmt(Object o) {
         if (o instanceof Stmt s) return s;
         if (o instanceof Expr e) return new ExprStmt(e);
-        throw new RuntimeException("statment expected");
+        throw new RuntimeException("statment expected [AStBuilderLvar : 77]");
     }
 }

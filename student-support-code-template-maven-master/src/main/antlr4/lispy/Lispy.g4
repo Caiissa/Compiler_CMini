@@ -1,5 +1,6 @@
 grammar Lispy;
 
+lif         : sform* EOF ;
 lvar        : sform* EOF ;
 
 eform       : '(' '*' eform eform+ ')'   #mulExpr
@@ -7,13 +8,20 @@ eform       : '(' '*' eform eform+ ')'   #mulExpr
             | '(' '+' eform eform+ ')'   #addExpr
             | '(' '-' eform eform+ ')'   #subExpr
             | '(' '-' eform ')'          #unMinusExpr
+            | '(' '<' eform eform ')'    #lessThanExpr
+            | '(' '>' eform eform ')'    #greaterThanExpr
+            | '(' '==' eform eform ')'   #equalsExpr
+            | '(' '!=' eform eform ')'   #notEqualsExpr
             | ID                         #varExpr
             | INT                        #numberExpr
+            | BOOL                       #boolLit
             ;
 
 sform       : exprStmt
             | varDecl
             | letStmt
+            | ifStmt
+            | timesStmt
             ;
 
 exprStmt    : eform ;
@@ -25,10 +33,19 @@ letBinding  : '(' binding ')' ;
 
 binding     :  ID ':' type eform? ;
 
-type        : 'int';
+ifStmt      : '(' 'if' eform thenBranch elseBranch? ')' ;
+thenBranch  : sform+ ;
+elseBranch  : '(' 'else' sform+ ')' ;
+
+timesStmt   : '(' 'times' eform '(' ID ')' sform+ ')' ;
+
+type        : 'int'
+            | 'bool'
+            ;
 
 INT         : [0-9]+ ;
 ID          : [a-zA-Z][a-zA-Z0-9]* ;
+BOOL        : 'true' | 'false' ;
 
 COMMENT     : ';;' ~[\r\n]* -> skip ;
 WS          : [ \t\n\r] -> skip ;

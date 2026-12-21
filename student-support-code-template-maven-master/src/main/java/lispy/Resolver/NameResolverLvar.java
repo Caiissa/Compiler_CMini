@@ -1,4 +1,4 @@
-package lispy;
+package lispy.Resolver;
 
 import Expr.Expr;
 import Expr.IntLiteral;
@@ -9,8 +9,8 @@ import Expr.DivExpr;
 import Expr.VarExpr;
 import Expr.UniSubExpr;
 
-import Resolver.Scope;
-import Resolver.SemaInfo;
+import Scope.Scope;
+import Scope.SemaInfo;
 import statments.*;
 import type.Type;
 
@@ -20,7 +20,7 @@ public class NameResolverLvar {
     protected SemaInfo sema;
     protected Scope scope;
 
-    public void resolve(List<Stmt> stmts) {
+    protected void resolve(List<Stmt> stmts) {
         stmts.forEach(this::resolve);
     }
 

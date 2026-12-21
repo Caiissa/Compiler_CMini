@@ -1,7 +1,7 @@
 package cmini;
 
 
-import Resolver.SemaInfo;
+import Scope.SemaInfo;
 import Value.Value;
 
 import cmini.astBuilder.AstBuilderCvar;

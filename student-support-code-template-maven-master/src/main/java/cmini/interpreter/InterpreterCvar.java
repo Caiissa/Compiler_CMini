@@ -2,8 +2,8 @@ package cmini.interpreter;
 
 import Expr.Expr;
 import Expr.VarExpr;
-import Resolver.Env;
-import Resolver.SemaInfo;
+import Scope.Env;
+import Scope.SemaInfo;
 import Value.Value;
 import statments.*;
 import type.BuildinType;
