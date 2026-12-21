@@ -5,6 +5,7 @@ import Expr.LessThanExpr;
 import Expr.GreaterThanExpr;
 import Expr.EqualsExpr;
 import Expr.NotEqualsExpr;
+import Expr.BoolLiteral;
 import Scope.Env;
 import Value.Value;
 import Value.BoolVal;
@@ -41,6 +42,8 @@ public class InterpreterLif extends InterpreterLvar {
     @Override
     public Value eval(Expr expr) {
         return switch (expr) {
+            case BoolLiteral(var v) -> new BoolVal(v);
+
             case LessThanExpr(var l, var r) -> {
                 int a = asInt(eval(l));
                 int b = asInt(eval(r));
@@ -74,7 +77,7 @@ public class InterpreterLif extends InterpreterLvar {
     @Override
     protected Value defaultFor(Type t) {
         if (t == BuildinType.BOOL) return new BoolVal(false);
-        throw new RuntimeException("(internal error) unsupported type");
+        return super.defaultFor(t);
     }
 
     protected boolean isTruthy(Value v) {

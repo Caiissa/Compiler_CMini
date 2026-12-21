@@ -29,6 +29,7 @@ public class NameResolverLif extends NameResolverLvar{
             case TimesStmt(Expr times, String ID, BlockStmt block) -> {
                 resolve(times);
                 resolve(block);
+                scope.bind(ID, stmt);
             }
 
             default -> super.resolve(stmt);

@@ -44,8 +44,8 @@ type        : 'int'
             ;
 
 INT         : [0-9]+ ;
-ID          : [a-zA-Z][a-zA-Z0-9]* ;
 BOOL        : 'true' | 'false' ;
+ID          : [a-zA-Z][a-zA-Z0-9]* ;
 
 COMMENT     : ';;' ~[\r\n]* -> skip ;
 WS          : [ \t\n\r] -> skip ;

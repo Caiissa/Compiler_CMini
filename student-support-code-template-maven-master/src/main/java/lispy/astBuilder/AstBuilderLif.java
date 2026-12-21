@@ -59,7 +59,7 @@ public class AstBuilderLif extends AstBuilderLvar{
 
         BlockStmt elseBlock = new BlockStmt(List.of());
         if (ctx.elseBranch() != null) {
-            List<Stmt> elseStmt = ctx.thenBranch().sform().stream().map(this::visit).map(this::asStmt).toList();
+            List<Stmt> elseStmt = ctx.elseBranch().sform().stream().map(this::visit).map(this::asStmt).toList();
             elseBlock = new BlockStmt(elseStmt);
         }
 

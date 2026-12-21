@@ -64,7 +64,7 @@ public class NameResolverLvar {
                 sema.decls.put(e, res);
             }
 
-            default -> throw new RuntimeException("unexpected expression");
+            default -> throw new RuntimeException("unexpected expression [NameResolverLver : 67]");
         }
     }
 
