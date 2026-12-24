@@ -1,4 +1,4 @@
-package cmini;
+package cmini.resolver;
 
 import Expr.*;
 import Scope.Scope;

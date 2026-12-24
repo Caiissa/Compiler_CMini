@@ -1,7 +1,6 @@
 grammar Lispy;
 
 lif         : sform* EOF ;
-lvar        : sform* EOF ;
 
 eform       : '(' '*' eform eform+ ')'   #mulExpr
             | '(' '/' eform eform+ ')'   #divExpr

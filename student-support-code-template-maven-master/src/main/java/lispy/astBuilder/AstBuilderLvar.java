@@ -18,11 +18,6 @@ import java.util.Optional;
 
 public class AstBuilderLvar extends AstBuilderLexpr {
     @Override
-    public List<Stmt> visitLvar(LispyParser.LvarContext ctx) {
-        return ctx.sform().stream().map(this::visit).map(this::asStmt).toList();
-    }
-
-    @Override
     public Expr visitVarExpr(LispyParser.VarExprContext ctx) {
         return new VarExpr(ctx.ID().getText());
     }

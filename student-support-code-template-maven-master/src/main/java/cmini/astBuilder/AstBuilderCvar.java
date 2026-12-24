@@ -3,7 +3,6 @@ package cmini.astBuilder;
 import Expr.Expr;
 import Expr.VarExpr;
 import cmini.CminiParser;
-import lispy.LispyParser;
 import statments.*;
 import type.BuildinType;
 import type.Type;
@@ -64,7 +63,7 @@ public class AstBuilderCvar extends AstBuilderCexpr {
         throw new RuntimeException("'int' type expected");
     }
 
-    private Stmt asStmt(Object o) {
+    Stmt asStmt(Object o) {
         if (o instanceof Stmt s) return s;
         throw new RuntimeException("statment expected");
     }

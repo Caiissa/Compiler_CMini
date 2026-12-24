@@ -6,6 +6,7 @@ import Value.Value;
 
 import cmini.astBuilder.AstBuilderCvar;
 import cmini.interpreter.InterpreterCvar;
+import cmini.resolver.NameResolverCvar;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import statments.Stmt;

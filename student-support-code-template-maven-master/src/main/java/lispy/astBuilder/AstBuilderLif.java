@@ -14,7 +14,7 @@ import statments.TimesStmt;
 
 import java.util.List;
 
-public class AstBuilderLif extends AstBuilderLvar{
+public class AstBuilderLif extends AstBuilderLvar {
     @Override
     public List<Stmt> visitLif(LispyParser.LifContext ctx) {
         return ctx.sform().stream().map(this::visit).map(this::asStmt).toList();
@@ -52,7 +52,7 @@ public class AstBuilderLif extends AstBuilderLvar{
 
     @Override
     public Stmt visitIfStmt(LispyParser.IfStmtContext ctx) {
-        Expr cond  = asExpr(visit(ctx.eform()));
+        Expr cond = asExpr(visit(ctx.eform()));
 
         List<Stmt> thanStmt = ctx.thenBranch().sform().stream().map(this::visit).map(this::asStmt).toList();
         BlockStmt thanBlock = new BlockStmt(thanStmt);

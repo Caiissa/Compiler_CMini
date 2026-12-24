@@ -22,9 +22,9 @@ public class Main {
         var tokens = new CommonTokenStream(lexer);
 
         var parser = new LispyParser(tokens);
-        var tree = parser.lvar();
+        var tree = parser.lif();
 
-        List<Stmt> stmts = new AstBuilderLif().visitLvar(tree);
+        List<Stmt> stmts = new AstBuilderLif().visitLif(tree);
 
         SemaInfo semaInfo = new NameResolverLif().resolve(stmts, new SemaInfo());
 
