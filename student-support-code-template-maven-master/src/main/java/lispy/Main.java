@@ -3,6 +3,7 @@ package lispy;
 import Scope.SemaInfo;
 import lispy.Resolver.NameResolverLif;
 import lispy.astBuilder.AstBuilderLif;
+import lispy.checker.TypeCheckerLif;
 import lispy.interpreter.InterpreterLif;
 import statments.Stmt;
 import org.antlr.v4.runtime.CharStreams;
@@ -26,6 +27,8 @@ public class Main {
         List<Stmt> stmts = new AstBuilderLif().visitLvar(tree);
 
         SemaInfo semaInfo = new NameResolverLif().resolve(stmts, new SemaInfo());
+
+        semaInfo = new TypeCheckerLif().check(stmts, semaInfo);
 
         var interpreter = new InterpreterLif();
 

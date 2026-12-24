@@ -48,15 +48,10 @@ public class NameResolverLvar {
     protected void resolve(Expr expr) {
         switch (expr) {
             case IntLiteral _ -> {}
-
             case UniSubExpr(var l) -> List.of(l).forEach(this::resolve);
-
             case AddExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
-
             case SubExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
-
             case MulExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
-
             case DivExpr(var l, var r) -> List.of(l, r).forEach(this::resolve);
 
             case VarExpr e -> {
@@ -64,7 +59,7 @@ public class NameResolverLvar {
                 sema.decls.put(e, res);
             }
 
-            default -> throw new RuntimeException("unexpected expression [NameResolverLver : 67]");
+            default -> throw new RuntimeException("unexpected expression [NameResolverLver]");
         }
     }
 

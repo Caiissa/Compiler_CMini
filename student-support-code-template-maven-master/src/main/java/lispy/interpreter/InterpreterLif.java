@@ -24,13 +24,13 @@ public class InterpreterLif extends InterpreterLvar {
                 exec(isTruthy(eval(cond)) ? thenbranch : elsebranch);
             }
 
-            case TimesStmt(Expr times, String ID, BlockStmt block) -> {
+            case TimesStmt(Expr times, String ID, BlockStmt body) -> {
                 int steps = asInt(eval(times));
 
                 for (int i = 0; i < steps; i++) {
                     env = new Env(env);
                     env.define(ID, new IntVal(i));
-                    block.stmts().forEach(this::exec);
+                    exec(body);
                     env = env.parent();
                 }
             }
@@ -56,17 +56,9 @@ public class InterpreterLif extends InterpreterLvar {
                 yield new BoolVal(a > b);
             }
 
-            case EqualsExpr(var l, var r) -> {
-                int a = asInt(eval(l));
-                int b = asInt(eval(r));
-                yield new BoolVal(a == b);
-            }
+            case EqualsExpr(var l, var r) -> new BoolVal(equalsValue(eval(l), eval(r)));
 
-            case NotEqualsExpr(var l, var r) -> {
-                int a = asInt(eval(l));
-                int b = asInt(eval(r));
-                yield new BoolVal(a != b);
-            }
+            case NotEqualsExpr(var l, var r) -> new BoolVal(!equalsValue(eval(l), eval(r)));
 
             default -> super.eval(expr);
         };
@@ -85,6 +77,14 @@ public class InterpreterLif extends InterpreterLvar {
             case IntVal val -> val.v() != 0;
             case BoolVal val -> val.v();
             default -> true;
+        };
+    }
+
+    protected boolean equalsValue(Value a, Value b) {
+        return switch (a) {
+            case IntVal av -> b instanceof IntVal(int v) && av.v() == v;
+            case BoolVal av -> b instanceof BoolVal(boolean v) && av.v() == v;
+            default -> a == b; // class types
         };
     }
 }

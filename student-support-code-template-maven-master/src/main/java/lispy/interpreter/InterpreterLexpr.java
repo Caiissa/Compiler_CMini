@@ -29,7 +29,7 @@ public class InterpreterLexpr extends InterpreterLint {
             case DivExpr(var l, var r) -> {
                 int a = asInt(eval(l));
                 int b = asInt(eval(r));
-                if (b == 0) throw new RuntimeException("division by zero");
+                if (b == 0) throw new RuntimeException("division by zero [InterpreterLexpr]");
                 yield new IntVal(a / b);
             }
 
