@@ -1,7 +1,6 @@
 grammar Cmini;
 
 cif         : sform* EOF ;
-cvar        : sform* EOF ;
 
 eform       : '(' eform ')'                     #bracketExpr
             | '-' eform                         #unaryMinusExpr

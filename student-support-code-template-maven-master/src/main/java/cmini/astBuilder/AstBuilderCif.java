@@ -8,7 +8,6 @@ import Expr.GreaterThanExpr;
 import Expr.EqualsExpr;
 import Expr.NotEqualsExpr;
 import cmini.CminiParser;
-import lispy.LispyParser;
 import statments.*;
 
 import java.util.List;
@@ -89,7 +88,7 @@ public class AstBuilderCif extends AstBuilderCvar {
 
         List<Stmt> stmts = ctx.sform().stream().map(this::visit).map(this::asStmt).toList();
         BlockStmt body = new BlockStmt(stmts);
-        
+
         return new WhileStmt(cond, body);
     }
 }

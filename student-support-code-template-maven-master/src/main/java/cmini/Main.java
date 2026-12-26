@@ -4,9 +4,10 @@ package cmini;
 import Scope.SemaInfo;
 import Value.Value;
 
-import cmini.astBuilder.AstBuilderCvar;
-import cmini.interpreter.InterpreterCvar;
-import cmini.resolver.NameResolverCvar;
+import cmini.astBuilder.AstBuilderCif;
+import cmini.checker.TypeCheckerCif;
+import cmini.interpreter.InterpreterCif;
+import cmini.resolver.NameResolverCif;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import statments.Stmt;
@@ -22,13 +23,15 @@ public class Main {
         var tokens = new CommonTokenStream(lexer);
 
         var parser = new CminiParser(tokens);
-        var tree = parser.cvar();
+        var tree = parser.cif();
 
-        List<Stmt> stmts = new AstBuilderCvar().visitCvar(tree);
+        List<Stmt> stmts = new AstBuilderCif().visitCif(tree);
 
-        SemaInfo semaInfo = new NameResolverCvar().resolve(stmts, new SemaInfo());
+        SemaInfo semaInfo = new NameResolverCif().resolve(stmts, new SemaInfo());
 
-        var interpreter = new InterpreterCvar();
+        semaInfo = new TypeCheckerCif().check(stmts, semaInfo);
+
+        var interpreter = new InterpreterCif();
 
         return interpreter.interpret(stmts, semaInfo);
     }

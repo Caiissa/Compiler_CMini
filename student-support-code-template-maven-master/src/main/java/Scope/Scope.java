@@ -1,6 +1,8 @@
 package Scope;
 
+import statments.AssiStmt;
 import statments.Stmt;
+import statments.VarDecl;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,12 +15,6 @@ public record Scope(Scope parent, Map<String, Stmt> symbols) {
     public void bind(String name, Stmt symbol) {
         if (symbols.containsKey(name)) throw new RuntimeException("name already defined [Scope]");
         symbols.put(name, symbol);
-    }
-
-    // C exklusiv
-    public void assign(String name, Stmt symbol){
-        if(!symbols.containsKey(name)) throw new RuntimeException("name is not defined [Scope]");
-        symbols.replace(name, symbol);
     }
 
     public Resolution resolve(String name) { return resolve(name, 0); }

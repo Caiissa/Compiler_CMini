@@ -36,9 +36,9 @@ public class InterpreterCvar extends InterpreterCexpr{
                 env.define(name, i);
             }
 
-            case AssiStmt(String name, Expr init) -> {
-                Value i = eval(init);
-                env.define(name, i);
+            case AssiStmt(VarExpr target, Expr value) -> {
+                int depth = sema.decls.get(target).depth();
+                env.assign(target.name(), depth, eval(value));
             }
 
             case BlockStmt(List<Stmt> s) -> {
@@ -65,7 +65,7 @@ public class InterpreterCvar extends InterpreterCexpr{
 
     // INT hat keinen Default Type in C
 
-    private Value defaultFor(Type t) {
+    protected Value defaultFor(Type t) {
         if (t == BuildinType.INT) return new IntVal(0);
         throw new RuntimeException("(internal error) unsupported type");
     }

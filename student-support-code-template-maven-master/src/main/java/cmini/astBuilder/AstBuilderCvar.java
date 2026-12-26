@@ -12,12 +12,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class AstBuilderCvar extends AstBuilderCexpr {
-
-    @Override
-    public List<Stmt> visitCvar(CminiParser.CvarContext ctx) {
-        return ctx.sform().stream().map(this::visit).map(this::asStmt).toList();
-    }
-
     @Override
     public Expr visitVarExpr(CminiParser.VarExprContext ctx) {
         return new VarExpr(ctx.ID().getText());
@@ -45,7 +39,7 @@ public class AstBuilderCvar extends AstBuilderCexpr {
         String name = ctx.ID().getText();
         Expr init = asExpr(visit(ctx.eform()));
 
-        return asStmt(new AssiStmt(name, init));
+        return new AssiStmt(new VarExpr(name), init);
     }
 
     @Override
@@ -63,7 +57,7 @@ public class AstBuilderCvar extends AstBuilderCexpr {
         throw new RuntimeException("'int' type expected");
     }
 
-    Stmt asStmt(Object o) {
+    public Stmt asStmt(Object o) {
         if (o instanceof Stmt s) return s;
         throw new RuntimeException("statment expected");
     }

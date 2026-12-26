@@ -1,5 +1,6 @@
 package statments;
 
 import Expr.Expr;
+import Expr.VarExpr;
 
-public record AssiStmt(String name, Expr init) implements Stmt {}
+public record AssiStmt(VarExpr target, Expr value) implements Stmt {}

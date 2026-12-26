@@ -13,10 +13,6 @@ public class NameResolverCvar {
     protected SemaInfo sema;
     protected Scope scope;
 
-    public void resolve(List<Stmt> stmts) {
-        stmts.forEach(this::resolve);
-    }
-
     protected void resolve(Stmt stmt) {
         sema.symbols.put(stmt, scope);
 
@@ -28,9 +24,9 @@ public class NameResolverCvar {
                 resolve(type);
                 scope.bind(name, stmt);
             }
-            case AssiStmt(String name, Expr init) -> {
-                resolve(init);
-                scope.assign(name, stmt);
+            case AssiStmt(VarExpr target, Expr value) -> {
+                resolve(value);
+                resolve(target);
             }
 
             case BlockStmt(var s) -> {

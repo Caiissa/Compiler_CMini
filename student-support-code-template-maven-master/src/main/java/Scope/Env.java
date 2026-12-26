@@ -14,6 +14,11 @@ public record Env(Env parent, Map<String, Value> values) {
         values.put(name, value);
     }
 
+    // === C exclusive ===
+    public void assign(String name, int depth, Value value) {
+        envAtDepth(depth).values.put(name, value);
+    }
+
     public Value get(String name, int depth) {
         Env env = envAtDepth(depth);
         return env.values.get(name);
